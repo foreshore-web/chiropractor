@@ -1,0 +1,10 @@
+.neon
+node_modules/
+.env.local
+.env
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.open-next/
+.wrangler/
+.dev.vars

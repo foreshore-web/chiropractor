@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797035036276,
+      "tag": "0000_create_appointments",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797035835104,
+      "tag": "0001_drop_demo_appointments",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797035838923,
+      "tag": "0002_create_booking_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797038995403,
+      "tag": "0003_add_admin_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797038999027,
+      "tag": "0004_drop_replaced_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797043391974,
+      "tag": "0005_booking_numbers_and_areas",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797045857125,
+      "tag": "0006_patient_files_and_emails",
+      "breakpoints": true
+    }
+  ]
+}
