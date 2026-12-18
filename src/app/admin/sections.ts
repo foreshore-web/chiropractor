@@ -459,10 +459,16 @@ export const sections: Record<SectionKey, Section> = {
   },
   search: {
     title: "Search and sharing",
-    description: "What Google and link previews show",
+    description: "The site title in browser tabs, and what Google and link previews show",
     view: "/",
     fields: [
-      { name: "title", label: "Title", kind: "text" },
+      {
+        name: "siteName",
+        label: "Site title",
+        kind: "text",
+        hint: "Shown in the browser tab after the name of each page, such as Services | Site title",
+      },
+      { name: "title", label: "Home page title", kind: "text", hint: "The full title of the home page" },
       { name: "description", label: "Description", kind: "area", optional: true },
     ],
   },

@@ -9,9 +9,9 @@ import { getSite } from "@/lib/site-data";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { clinic, search } = await getSite();
+  const { search } = await getSite();
   return {
-    title: { default: search.title, template: `%s | ${clinic.shortName}` },
+    title: { default: search.title, template: `%s | ${search.siteName}` },
     description: search.description,
   };
 }

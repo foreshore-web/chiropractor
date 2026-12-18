@@ -202,7 +202,7 @@ export const siteSchema = z.object({
     questionsText: optional(400),
   }),
   bookPage: z.object({ title: line(), lead: optional(400), buttonLabel: line(30) }),
-  search: z.object({ title: line(), description: optional(300) }),
+  search: z.object({ siteName: line(60), title: line(), description: optional(300) }),
 });
 
 export type SiteContent = z.infer<typeof siteSchema>;
@@ -386,6 +386,7 @@ export const defaults: SiteContent = {
   },
   bookPage: { title: "Book a visit", lead: "", buttonLabel: "Book a visit" },
   search: {
+    siteName: "Movement Vault",
     title: "Movement Vault Chiropractic & Wellness, Halifax",
     description: "Movement-focused chiropractic care in Halifax with Dr. Josie Ward.",
   },
