@@ -24,7 +24,7 @@ export const socialPlatforms = ["facebook", "instagram", "x", "tiktok", "youtube
 export const siteSchema = z.object({
   clinic: z.object({
     name: line(),
-    shortName: line(40),
+    shortName: optional(40),
     logo: image,
     street: line(200),
     city: line(),

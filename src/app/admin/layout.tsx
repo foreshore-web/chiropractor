@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <div className="admin">
       <header className="admin-side">
-        <Link href="/admin" className="brand">
+        <Link href="/admin" className="brand" aria-label={`${clinic.shortName || clinic.name}, admin home`}>
           <Logo clinic={clinic} />
         </Link>
         <AdminNav areas={user.areas} />

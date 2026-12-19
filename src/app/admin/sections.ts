@@ -62,7 +62,7 @@ export const sections: Record<SectionKey, Section> = {
     view: "/contact",
     fields: [
       { name: "name", label: "Full clinic name", kind: "text" },
-      { name: "shortName", label: "Short name", kind: "text", hint: "Shown next to the logo" },
+      { name: "shortName", label: "Short name", kind: "text", optional: true, hint: "Shown next to the logo. Leave empty to show the logo alone" },
       { name: "logo", label: "Logo", kind: "image", hint: "Without one, the drawn mark is used" },
       { name: "street", label: "Street address", kind: "text" },
       { name: "city", label: "City", kind: "text" },

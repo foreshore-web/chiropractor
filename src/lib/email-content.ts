@@ -38,7 +38,7 @@ export const calendarEvent = (
   const service = services.list.find((item) => item.id === visit.visit);
   return {
     id: visit.id,
-    title: `${visit.visit_name}, ${clinic.shortName}`,
+    title: `${visit.visit_name}, ${clinic.shortName || clinic.name}`,
     place: describePlace(service?.where, clinic),
     details: `To change or cancel, use the link in your confirmation email or call ${phoneLink(clinic, clinic.phones[0].number).text}.`,
     start: visit.starts_at,
@@ -156,8 +156,8 @@ export function renderEmail({ site, kind, visit, links, imageBase }: Input) {
   const footer = [contact, !alert && emails.footer].filter(Boolean).join("\n\n");
   plain.push(footer);
   const logo = clinic.logo
-    ? `<img src="${escape(imageBase + clinic.logo)}" alt="${escape(clinic.shortName)}" height="40" style="display:block;height:40px">`
-    : `<strong style="font-size:18px">${escape(clinic.shortName)}</strong>`;
+    ? `<img src="${escape(imageBase + clinic.logo)}" alt="${escape(clinic.shortName || clinic.name)}" height="40" style="display:block;height:40px">`
+    : `<strong style="font-size:18px">${escape(clinic.shortName || clinic.name)}</strong>`;
 
   return {
     subject: subject.replace(/\s+/g, " "),
