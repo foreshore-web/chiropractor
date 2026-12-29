@@ -55,8 +55,11 @@ const alertTitles = {
   cancelled: "A patient cancelled a visit",
 };
 
+/** The same as --accent in globals.css. Emails can't use CSS variables. */
+const ACCENT = "#407880";
+
 const button = (href: string, label: string, main = false) =>
-  `<a href="${escape(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:8px;border:1px solid ${main ? "#ea690c" : "#cfd6e0"};background:${main ? "#ea690c" : "#ffffff"};color:#0e1726;font-weight:600;text-decoration:none">${escape(label)}</a>`;
+  `<a href="${escape(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:8px;border:1px solid ${main ? ACCENT : "#cfd6e0"};background:${main ? ACCENT : "#ffffff"};color:${main ? "#ffffff" : "#0e1726"};font-weight:600;text-decoration:none">${escape(label)}</a>`;
 const paragraph = (text: string, style = "") => `<p style="margin:0 0 16px;${style}">${escape(text)}</p>`;
 
 export function renderEmail({ site, kind, visit, links, imageBase }: Input) {
@@ -93,7 +96,7 @@ export function renderEmail({ site, kind, visit, links, imageBase }: Input) {
   const body: string[] = [paragraph(intro)];
   const plain: string[] = [intro, facts.map(([label, value]) => `${label}: ${value}`).join("\n")];
   body.push(
-    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-left:2px solid #ea690c">${facts
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-left:2px solid ${ACCENT}">${facts
       .map(
         ([label, value]) =>
           `<tr><td style="padding:4px 16px;color:#5f6b80;vertical-align:top;white-space:nowrap">${escape(label)}</td><td style="padding:4px 0"><strong>${escape(value)}</strong></td></tr>`,

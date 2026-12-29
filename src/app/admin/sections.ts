@@ -295,7 +295,7 @@ export const sections: Record<SectionKey, Section> = {
           ["plain", "None"],
           ["card", "White card"],
           ["navy", "Navy"],
-          ["orange", "Orange"],
+          ["orange", "Teal"],
         ],
       },
       {

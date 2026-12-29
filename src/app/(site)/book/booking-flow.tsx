@@ -153,7 +153,9 @@ export function BookingFlow(props: Props) {
     <div className="book-grid">
       <div className="book-choices">
         <fieldset>
-          <legend>Visit type</legend>
+          <legend>
+            <h2>Visit type</h2>
+          </legend>
           {groupServices(props.services).map((group) => (
             <div key={group.name} role="group" aria-label={group.name}>
               <h3>{group.name}</h3>

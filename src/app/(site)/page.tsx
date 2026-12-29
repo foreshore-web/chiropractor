@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { Figure } from "@/components/mark";
 import { Newsletter } from "@/components/newsletter";
-import { PaymentBadges } from "@/components/payment-badges";
 import { Person } from "@/components/person";
 import { getOpenings } from "@/lib/openings";
 import { phoneLink } from "@/lib/site";
@@ -99,11 +98,15 @@ export default async function Home() {
         </section>
       )}
 
-      {people[0] && <Person member={people[0]} />}
-      {people.length > 1 && (
-        <p className="section flush">
-          <Link href="/team">Meet the whole team</Link>
-        </p>
+      {people[0] && (
+        <Person
+          member={people[0]}
+          link={
+            <Link href="/team" className="more">
+              {people.length > 1 ? "Meet the whole team" : "Training and credentials"}
+            </Link>
+          }
+        />
       )}
 
       {payment.directBilling && (
@@ -111,7 +114,6 @@ export default async function Home() {
           <h2>{payment.insuranceTitle}</h2>
           <div className="stack">
             <p className="lead">{payment.insuranceText}</p>
-            <PaymentBadges methods={payment.methods} />
             <p className="muted">
               Conditions apply. <Link href="/payment">See payment and insurance</Link>
             </p>

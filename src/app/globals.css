@@ -6,8 +6,11 @@
   --card: #ffffff;
   --raised: #e9edf3;
   --line: rgb(14 23 38 / 0.12);
-  --accent: #ea690c;
-  --accent-ink: #a84600;
+  /* Teal from the clinic's logo. White text on it has a contrast of 5:1. */
+  --accent: #407880;
+  --accent-hover: #336470;
+  --accent-ink: #285068;
+  --on-accent: #ffffff;
   --danger: #b42318;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --edge: max(24px, calc((100vw - 1200px) / 2));
@@ -109,6 +112,27 @@ fieldset {
   white-space: nowrap;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  color: #fff;
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 /* Controls */
 
 .button {
@@ -120,20 +144,21 @@ fieldset {
   border-radius: 8px;
   padding: 0 20px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     background-color 150ms var(--ease),
     transform 150ms var(--ease);
 }
 
 .button:hover {
-  background: #f47a22;
-  color: var(--ink);
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .button:active {
@@ -143,11 +168,13 @@ fieldset {
 .button.secondary {
   border-color: var(--line);
   background: var(--card);
+  color: var(--ink);
   font-weight: 500;
 }
 
 .button.secondary:hover {
   background: var(--raised);
+  color: var(--ink);
 }
 
 .button.danger {
@@ -283,6 +310,11 @@ input[type="checkbox"] {
   text-decoration: none;
 }
 
+.site-header nav a[aria-current] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  font-weight: 600;
+}
+
 .nav-small {
   display: none;
 }
@@ -416,6 +448,16 @@ input[type="checkbox"] {
   padding: 20px 0;
 }
 
+/* The first row lines up with the heading beside it. */
+.focus > div:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.hours tr:first-child > * {
+  padding-top: 4px;
+}
+
 .focus dd,
 .steps p,
 .visit-list p {
@@ -467,6 +509,13 @@ input[type="checkbox"] {
   gap: 32px 48px;
 }
 
+@media (min-width: 961px) {
+  .about.with-photo:not(:has(.credentials)) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    align-items: center;
+  }
+}
+
 .about img {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -482,6 +531,23 @@ input[type="checkbox"] {
   color: var(--ink-2);
   font-size: 18px;
   line-height: 28px;
+}
+
+.about .muted {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.about .bio {
+  max-width: 40rem;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
 }
 
 .credentials {
@@ -815,7 +881,7 @@ input[type="checkbox"] {
 .announcement {
   padding: 12px 24px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-size: 15px;
   font-weight: 500;
   text-align: center;
@@ -853,6 +919,7 @@ input[type="checkbox"] {
 .bring {
   display: grid;
   gap: 8px;
+  margin-top: 8px;
   padding-left: 20px;
 }
 
@@ -1526,11 +1593,12 @@ label .muted {
 
 .message.orange {
   background: var(--accent);
+  color: var(--on-accent);
 }
 
 .message.orange .button {
-  background: var(--ink);
-  color: #fff;
+  background: var(--card);
+  color: var(--ink);
 }
 
 .message.center {
@@ -1836,7 +1904,7 @@ label .muted {
   margin-top: 4px;
   border-radius: 8px;
   padding: 8px 12px;
-  background: #fdf0e6;
+  background: #e4eff1;
   font-size: 14px;
   line-height: 20px;
   white-space: pre-line;
@@ -1988,6 +2056,48 @@ label .muted {
     border-radius: 16px;
   }
 
+  .nav-wide,
+  .find-link {
+    display: none;
+  }
+
+  .nav-small {
+    display: block;
+  }
+
+  .nav-small summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav-small summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-small nav {
+    position: absolute;
+    z-index: 1;
+    top: 64px;
+    right: 24px;
+    display: grid;
+    min-width: 200px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 20px;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(14 23 38 / 0.12);
+  }
+
+  .site-header .nav-small a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
   .split,
   .about,
   .about.with-photo,
@@ -2082,43 +2192,169 @@ label .muted {
     padding: 0 12px;
   }
 
-  .nav-wide,
-  .find-link {
+  /* These pages have their own booking button or are the booking page. */
+  body:has(.hero, .book) .header-book {
     display: none;
   }
 
-  .nav-small {
-    display: block;
+  /* Everything you tap is at least 44px tall. */
+  .button.small,
+  .next-card .time {
+    min-height: 44px;
   }
 
-  .nav-small summary {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    list-style: none;
-    cursor: pointer;
+  .site-header .brand,
+  .nav-small summary,
+  .site-footer a,
+  .stack > p > a,
+  .reminders .check {
+    min-height: 44px;
   }
 
-  .nav-small summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .nav-small nav {
-    position: absolute;
-    z-index: 1;
-    top: 64px;
-    right: 24px;
+  .site-footer {
     display: grid;
-    min-width: 200px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 20px;
-    background: var(--card);
-    box-shadow: 0 8px 24px rgb(14 23 38 / 0.12);
+    gap: 16px;
+    padding-block: 32px;
   }
 
-  .site-header .nav-small a {
-    padding: 12px 0;
+  .site-footer div {
+    gap: 0;
+  }
+
+  .site-footer a,
+  .stack > p > a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .social.icons a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-footer .badges {
+    gap: 8px;
+  }
+
+  .site-footer .footer-end {
+    gap: 4px;
+    padding-top: 16px;
+  }
+
+  .reminders {
+    gap: 0;
+  }
+
+  .section {
+    padding-block: 32px;
+  }
+
+  .section.flush {
+    padding-top: 0;
+  }
+
+  .section:not(.split, .closing) > h2 {
+    margin-bottom: 20px;
+  }
+
+  .page-head {
+    gap: 16px;
+    padding-block: 24px 40px;
+  }
+
+  .hero {
+    gap: 32px;
+    padding-block: 16px 32px;
+  }
+
+  .hero-text {
+    gap: 16px;
+  }
+
+  .hero .actions .button {
+    flex: 1 1 auto;
+  }
+
+  /* The photo stays visible: the openings overlap its lower edge only. */
+  .hero-visual:has(img) {
+    min-height: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .hero-visual img {
+    position: static;
+    display: block;
+    height: auto;
+    border-radius: 16px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-visual img + .next-card {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: -40px 16px 0;
+  }
+
+  /* One line down the side instead of a rule above every step. */
+  .steps {
+    gap: 0;
+    border-left: 2px solid var(--accent);
+  }
+
+  .steps li {
+    border: 0;
+    padding: 8px 0 8px 16px;
+  }
+
+  .about {
+    gap: 24px;
+    margin-block: 16px;
+    padding-block: 40px;
+  }
+
+  .about img {
+    aspect-ratio: 1;
+    object-position: top;
+  }
+
+  .closing {
+    padding-bottom: 48px;
+  }
+
+  .closing .button {
+    width: 100%;
+  }
+
+  .focus > div {
+    padding: 16px 0;
+  }
+
+  .book {
+    gap: 24px;
+    padding-block: 16px 48px;
+  }
+
+  .option {
+    padding: 12px;
+  }
+
+  .visit-options {
+    gap: 8px;
+  }
+
+  .times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .times .time {
+    padding: 0 4px;
+  }
+
+  .details {
+    padding: 16px;
   }
 
   .stat-cards {

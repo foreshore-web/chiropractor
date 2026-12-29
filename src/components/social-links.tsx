@@ -57,7 +57,7 @@ export function SocialLinks({ social }: { social: Social }) {
       {social.list.map(({ platform, url }) => {
         const { label, icon } = platforms[platform];
         return (
-          <a key={url} href={url} rel="noreferrer" aria-label={social.asIcons ? label : undefined}>
+          <a key={`${platform} ${url}`} href={url} rel="noreferrer" aria-label={social.asIcons ? label : undefined}>
             {social.asIcons ? (
               <svg
                 width="20"

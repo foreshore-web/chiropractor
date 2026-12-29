@@ -20,8 +20,11 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const site = await getSite();
   return (
     <>
+      <a href="#content" className="skip-link">
+        Skip to content
+      </a>
       <SiteHeader site={site} />
-      <main>{children}</main>
+      <main id="content" tabIndex={-1}>{children}</main>
       <SiteFooter site={site} />
     </>
   );

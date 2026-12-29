@@ -5,15 +5,7 @@ import type { SiteContent } from "@/lib/site-schema";
 import { clinicDay } from "@/lib/time";
 
 import { Logo } from "./logo";
-
-const links = (
-  <>
-    <Link href="/services">Services</Link>
-    <Link href="/team">Team</Link>
-    <Link href="/payment">Payment</Link>
-    <Link href="/contact">Contact</Link>
-  </>
-);
+import { MobileMenu, NavLinks } from "./site-nav";
 
 export function SiteHeader({ site }: { site: SiteContent }) {
   const { announcement, bookPage, clinic } = site;
@@ -29,21 +21,15 @@ export function SiteHeader({ site }: { site: SiteContent }) {
           <Logo clinic={clinic} />
         </Link>
         <nav aria-label="Main" className="nav-wide">
-          {links}
+          <NavLinks />
         </nav>
         <Link href="/find-booking" className="button secondary small find-link">
           Find my booking
         </Link>
-        <Link href="/book" className="button small">
+        <Link href="/book" className="button small header-book">
           {bookPage.buttonLabel}
         </Link>
-        <details className="nav-small">
-          <summary>Menu</summary>
-          <nav aria-label="Main">
-            {links}
-            <Link href="/find-booking">Find my booking</Link>
-          </nav>
-        </details>
+        <MobileMenu />
       </header>
     </>
   );
