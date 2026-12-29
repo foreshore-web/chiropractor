@@ -54,7 +54,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
         </span>
         {numbers && <span>{numbers}</span>}
         <span>
-          Made by {MADE_BY_URL ? <a href={MADE_BY_URL}>Foreshore web</a> : "Foreshore web"}
+          Made by {MADE_BY_URL ? <a href={MADE_BY_URL}>Ankit Luthra</a> : "Ankit Luthra"}
         </span>
       </div>
     </footer>
